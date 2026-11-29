@@ -3,7 +3,7 @@ number: 24
 date: 2026-11-26
 title: "Spinning Switches"
 difficulty: 6
-days: 4
+days: 6
 status: open
 solved_by: []
 ---
