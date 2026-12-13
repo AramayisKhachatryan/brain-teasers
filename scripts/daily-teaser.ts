@@ -32,6 +32,8 @@ const ORIGINALS = new URL('../puzzles/originals.json', import.meta.url)
 const QUEUE = new URL('../puzzles/queue.json', import.meta.url)
 // Puzzles held back for later (e.g. a paused series): never picked at random, only from the queue.
 const PAUSED = new URL('../puzzles/paused.json', import.meta.url)
+// Optional focus for random picks: only these sources, plus the listed extra ids (e.g. quant-interview Winkler puzzles).
+const FOCUS = new URL('../puzzles/focus.json', import.meta.url)
 // Winkler's puzzles come from a private repository (the texts are from his book, so they stay out of this public
 // repo). The Daily teaser workflow checks it out when the BANK_TOKEN secret is set; without it, no Winkler.
 const WINKLER_BANK = process.env.WINKLER_BANK ?? new URL('../winkler-bank/winkler.json', import.meta.url).pathname
@@ -56,8 +58,13 @@ const sources = teaserFiles.map((name) => readFileSync(new URL(name, TEASERS), '
 const number = nextNumber(sources)
 const recent = sources.map(summarize).filter((summary): summary is TeaserSummary => summary !== null)
 const paused: string[] = existsSync(PAUSED) ? JSON.parse(readFileSync(PAUSED, 'utf8')).ids : []
+const focus: { sources: string[]; also?: string[] } | null = existsSync(FOCUS) ? JSON.parse(readFileSync(FOCUS, 'utf8')) : null
+const outOfFocus = focus
+  ? bank.filter((puzzle) => !focus.sources.includes(puzzle.source) && !focus.also?.includes(puzzle.id)).map((puzzle) => puzzle.id)
+  : []
 const exclude = [
   ...paused,
+  ...outOfFocus,
   ...(args.includes('--exclude') ? args[args.indexOf('--exclude') + 1].split(',') : []),
 ]
 const pick = args.includes('--pick') ? args[args.indexOf('--pick') + 1] : undefined

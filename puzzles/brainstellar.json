@@ -902,7 +902,8 @@
     "category": "probability",
     "link": "https://brainstellar.com/puzzles/hard/209",
     "question": "What is the expected number of cards that need to be turned over in a regular 52-card deck in order to see the first ace?",
-    "status": "available"
+    "status": "used",
+    "teaser": "2026-12-14-greed-for-an-ace"
   },
   {
     "id": "brainstellar-210",
