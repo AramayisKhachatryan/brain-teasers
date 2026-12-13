@@ -1,0 +1,40 @@
+{
+  "note": "Since 14 Dec 2026: teasers that help with quant interviews (Teza Technologies). Random picks come only from these sources, plus the Winkler puzzles listed in `also` (probability, expected value, games); the monthly Jane Street puzzle is left out while this file exists. The queue and --pick ignore this. Delete this file to go back to every source.",
+  "sources": [
+    "brainstellar"
+  ],
+  "also": [
+    "winkler-24",
+    "winkler-45",
+    "winkler-48",
+    "winkler-52",
+    "winkler-61",
+    "winkler-66",
+    "winkler-77",
+    "winkler-79",
+    "winkler-86",
+    "winkler-87",
+    "winkler-88",
+    "winkler-90",
+    "winkler-104",
+    "winkler-121",
+    "winkler-124",
+    "winkler-128",
+    "winkler-147",
+    "winkler-157",
+    "winkler-168",
+    "winkler-169",
+    "winkler-175",
+    "winkler-193",
+    "winkler-205",
+    "winkler-214",
+    "winkler-247",
+    "winkler-252",
+    "winkler-264",
+    "winkler-267",
+    "winkler-288",
+    "winkler-295",
+    "winkler-296",
+    "winkler-309"
+  ]
+}
