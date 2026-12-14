@@ -111,6 +111,21 @@ What Aramayis says, and what to do:
   the Archive and Calendar as "Still open".
 - Math: use `$…$` and `$$…$$` (KaTeX) and keep formulas short enough to read on a phone.
 
+## LinkedIn games (merged in on 14 Dec 2026)
+
+The app's fifth tab, **Games**, opens Aramayis's trainer for the daily LinkedIn puzzles (Queens, Tango, Zip,
+Patches), which used to be the separate repo `linkedin-puzzles` (kept as an archive; its old site redirects here).
+Everything for it lives in `linkedin/`; its own instructions are in [`linkedin/CLAUDE.md`](linkedin/CLAUDE.md).
+
+- `linkedin/app/`: the games (TypeScript + Vite, no framework), built by `npm run build:games` into `dist/games`, so
+  they're served at `…/brain-teasers/games/`. The Deploy and Check workflows run its tests and build. Its home page
+  links back to the teasers ("‹ Teasers").
+- It has its own small service worker (`linkedin/app/public/sw.js`, scope `games/`); the teasers' worker skips
+  `/games/` navigations (`navigateFallbackDenylist`). The two share the origin's cache storage, so each may only
+  delete its own caches (games: `games-…`; teasers: Workbox's). Game stats are per device (`localStorage`, `lp.*`).
+- **Daily puzzle update:** a scheduled task runs the procedure in `linkedin/CLAUDE.md` every evening and pushes
+  the new puzzles straight to `main` (Aramayis authorised direct pushes for this task, like the daily-teaser job).
+
 ## Stack and layout
 
 Vite + React + TypeScript, vite-plugin-pwa, lucide-react, `marked` + KaTeX (at build time only), Vitest.
@@ -179,7 +194,7 @@ In screenshots, Inter stands in for the iPhone's system font.
 ## Git and deploy
 
 - Claude may commit, push, pull, open pull requests and merge them into `main` without asking.
-  Flow: work on a branch → PR → merge (only the daily-teaser workflow pushes to `main` directly).
+  Flow: work on a branch → PR → merge (only the daily-teaser workflow and the daily LinkedIn puzzle update push to `main` directly).
   `.github/workflows/check.yml` tests and builds every PR;
   `.github/workflows/deploy.yml` tests, builds and deploys to GitHub Pages on every push to `main`.
 - **Deleting is fine when needed** (files, code, features, merged branches), as long as it stays recoverable

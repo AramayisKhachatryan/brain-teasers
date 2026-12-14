@@ -1,4 +1,4 @@
-import { CalendarDays, ChartLine, Library, PencilLine, type LucideIcon } from 'lucide-react'
+import { CalendarDays, ChartLine, Library, PencilLine, Puzzle, type LucideIcon } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { cameFrom, hrefFor, navigate, routeKey, type Route } from '../core/router'
 
@@ -46,6 +46,11 @@ export function TabBar({ route }: { route: Route }) {
             <span>{label}</span>
           </a>
         ))}
+        {/* The LinkedIn games are a separate page (linkedin/app, built into ./games/); a plain link opens it. */}
+        <a href="./games/" className="tab tappable">
+          <Puzzle aria-hidden="true" />
+          <span>Games</span>
+        </a>
       </div>
     </nav>
   )
