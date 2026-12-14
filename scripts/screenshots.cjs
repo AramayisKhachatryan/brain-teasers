@@ -16,8 +16,9 @@ const VIEWPORTS = {
 }
 
 const SHOTS = [
-  { name: 'home', build: 'real', hash: '#/' },
-  { name: 'home-notify-code', build: 'real', hash: '#/', permission: 'granted', storage: { 'teasers.notificationCode': 'teasers-push:BExampleCode' }, scrollToEnd: true },
+  { name: 'apps', build: 'real', hash: '#/' },
+  { name: 'home', build: 'real', hash: '#/today' },
+  { name: 'home-notify-code', build: 'real', hash: '#/today', permission: 'granted', storage: { 'teasers.notificationCode': 'teasers-push:BExampleCode' }, scrollToEnd: true },
   { name: 'archive-real', build: 'real', hash: '#/archive' },
   { name: 'stats', build: 'real', hash: '#/stats', fullPage: true },
   { name: 'archive-search', build: 'real', hash: '#/archive', search: 'king' },
@@ -29,7 +30,7 @@ const SHOTS = [
   { name: 'teaser-real', build: 'real', hash: '#/t/2026-10-23-circle-chords' },
   { name: 'teaser-jane-street', build: 'real', hash: '#/t/2026-11-11-single-cross' },
   { name: 'teaser-real-unfolded', build: 'real', hash: '#/t/2026-10-27-kings-salary', open: ['Solution'], fullPage: true },
-  { name: 'home-nothing-open', build: 'all-solved', hash: '#/' },
+  { name: 'home-nothing-open', build: 'all-solved', hash: '#/today' },
   { name: 'calendar', build: 'real', hash: '#/calendar' },
   { name: 'calendar-two-on-a-day', build: 'screens', hash: '#/calendar', taps: [['button', /^Wednesday 21 October/]] },
   { name: 'teaser-from-calendar', build: 'real', hash: '#/calendar', taps: [['button', /^Saturday 24 October/]] },

@@ -1,3 +1,4 @@
+import { AppsLink } from './AppsLink'
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, CalendarArrowDown, CalendarArrowUp, Search, X, type LucideIcon } from 'lucide-react'
 import { useRef, type FormEvent } from 'react'
 import { DEFAULT_VIEW, isFiltered, viewArchive, type ArchiveView, type SolverFilter, type SortOrder } from '../core/archive'
@@ -49,7 +50,8 @@ export function ArchiveScreen(props: {
   const sort = SORTS.find((option) => option.value === view.order) ?? SORTS[0]
 
   return (
-    <main className="screen screen--archive">
+    <main className="screen screen--archive screen--nav">
+      <AppsLink />
       <h1 className="screen__title">Archive</h1>
 
       {props.teasers.length === 0 ? (

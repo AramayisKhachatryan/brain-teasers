@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(message.title || 'Brain Teasers', {
       body: message.body || '',
       tag: message.tag,
-      data: { url: message.url || './' },
+      data: { url: message.url || './#/today' },
       icon: 'pwa-192x192.png',
     }),
   )

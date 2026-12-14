@@ -1,7 +1,8 @@
-// A small hash router (#/, #/calendar, #/archive, #/stats, #/t/<slug>) so the app works under the GitHub Pages sub-path.
+// A small hash router (#/ = the app launcher, #/today, #/calendar, #/archive, #/stats, #/t/<slug>) so the app works under the GitHub Pages sub-path.
 // In-app navigation uses pushState; Back/forward arrive as popstate.
 
 export type Route =
+  | { name: 'apps' }
   | { name: 'home' }
   | { name: 'calendar' }
   | { name: 'archive' }
@@ -10,19 +11,22 @@ export type Route =
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#/, '').replace(/\/+$/, '')
-  if (path === '' || path === '/') return { name: 'home' }
+  if (path === '' || path === '/') return { name: 'apps' }
+  if (path === '/today') return { name: 'home' }
   if (path === '/calendar') return { name: 'calendar' }
   if (path === '/archive') return { name: 'archive' }
   if (path === '/stats') return { name: 'stats' }
   const teaser = /^\/t\/([a-z0-9-]+)$/.exec(path)
   if (teaser) return { name: 'teaser', slug: teaser[1] }
-  return { name: 'home' }
+  return { name: 'apps' }
 }
 
 export function hrefFor(route: Route): string {
   switch (route.name) {
-    case 'home':
+    case 'apps':
       return '#/'
+    case 'home':
+      return '#/today'
     case 'calendar':
       return '#/calendar'
     case 'archive':
@@ -42,7 +46,7 @@ type Listener = (route: Route) => void
 const listeners = new Set<Listener>()
 const beforeChange = new Set<Listener>()
 
-let route: Route = typeof window === 'undefined' ? { name: 'home' } : parseHash(window.location.hash)
+let route: Route = typeof window === 'undefined' ? { name: 'apps' } : parseHash(window.location.hash)
 let lastKind: 'push' | 'pop' = 'pop'
 
 export function currentRoute(): Route {

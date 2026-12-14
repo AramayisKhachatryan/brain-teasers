@@ -71,9 +71,9 @@ h2 { font-size: 15px; margin: 0 0 10px; }
 .top, .game-top { display: flex; align-items: center; gap: 8px; height: 52px; }
 .back { font-size: 32px; line-height: 1; width: 36px; height: 44px; display: grid; place-items: center; color: var(--text-2); }
 .back-space { width: 36px; }
-/* Inside the Brain Teasers app: the games home links back to the teasers. */
-.back.to-teasers { font-size: 17px; width: 84px; place-items: center start; }
-.back-space.wide { width: 84px; }
+/* Inside the Brain Teasers app: the games home links back to the app launcher. */
+.back.to-teasers { font-size: 17px; width: 72px; place-items: center start; }
+.back-space.wide { width: 72px; }
 
 .card { background: var(--surface); border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--line); }
 .game-card { display: grid; gap: 10px; }

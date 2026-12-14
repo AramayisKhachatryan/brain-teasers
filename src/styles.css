@@ -128,6 +128,113 @@ p {
   animation: screen-fade var(--dur) var(--ease);
 }
 
+.screen--nav {
+  padding-top: calc(env(safe-area-inset-top) + 10px);
+}
+
+.screen--nav > .back {
+  margin-bottom: 10px;
+}
+
+/* The launcher: no tab bar, one big card per app. */
+.screen--apps {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 40px);
+}
+
+.apps__date {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font: 500 15px/1.3 var(--font-ui);
+}
+
+.apps {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 112px;
+  padding: 18px 16px 18px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--field);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background var(--dur) var(--ease), transform 120ms var(--ease);
+}
+
+.app-card:active {
+  background: var(--press);
+  transform: scale(0.985);
+}
+
+.app-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: var(--paper);
+}
+
+.app-card--teasers .app-card__icon {
+  background: linear-gradient(135deg, var(--aramayis-mark) 0 50%, var(--armen-mark) 50% 100%);
+}
+
+.app-card--games .app-card__icon {
+  background: var(--ink);
+}
+
+.app-card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.app-card__body {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.app-card__name {
+  font: 600 1.375rem/1.15 var(--font-read);
+  letter-spacing: -0.01em;
+}
+
+.app-card__blurb {
+  color: var(--muted);
+  font: 400 15px/1.35 var(--font-ui);
+}
+
+.app-card__score {
+  display: flex;
+  gap: 14px;
+  margin-top: 2px;
+  font: 600 14px/1.3 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-card__chev {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card:active {
+    transform: none;
+  }
+}
+
 .screen--push {
   padding-top: calc(env(safe-area-inset-top) + 10px);
   animation-name: screen-push;
@@ -1138,6 +1245,7 @@ p {
 
 .back {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 2px;
   min-height: 44px;

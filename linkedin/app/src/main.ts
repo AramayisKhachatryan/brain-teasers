@@ -105,7 +105,7 @@ async function route() {
 function shell(title: string, back: string | null, ...content: Node[]) {
   const head = el("header", { class: "top" },
     back === "../"
-      ? el("a", { class: "back to-teasers", href: back }, "‹ Teasers")
+      ? el("a", { class: "back to-teasers", href: back }, "‹ Apps")
       : back ? el("a", { class: "back", href: back, "aria-label": "Back" }, "‹") : el("span", { class: "back-space" }),
     el("h1", {}, title),
     el("span", { class: back === "../" ? "back-space wide" : "back-space" }));
@@ -128,7 +128,7 @@ function homePage() {
       el("div", { class: "row2" },
         el("a", { class: "primary", href: `#/${g.id}/go/play` }, "Play"),
         el("a", { class: "secondary", href: `#/${g.id}/go/week-${d}` }, `Train ${WD[d]}`))));
-  shell("Games", "../", ...cards, el("a", { class: "secondary big", href: "#/stats" }, "Statistics"));
+  shell("LinkedIn Games", "../", ...cards, el("a", { class: "secondary big", href: "#/stats" }, "Statistics"));
 }
 
 async function gamePage(g: GameDef) {

@@ -1,4 +1,4 @@
-import { CalendarDays, ChartLine, Library, PencilLine, Puzzle, type LucideIcon } from 'lucide-react'
+import { CalendarDays, ChartLine, Library, PencilLine, type LucideIcon } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { cameFrom, hrefFor, navigate, routeKey, type Route } from '../core/router'
 
@@ -13,8 +13,9 @@ const TABS: { to: Route; section: Section; label: string; Icon: LucideIcon }[] =
 
 /** The tab a screen belongs to. A teaser page belongs to the tab it was opened from (Archive after a direct link). */
 export function sectionOf(route: Route, from: Route | null): Section {
+  if (route.name === 'apps') return 'home'
   if (route.name !== 'teaser') return route.name
-  if (from && from.name !== 'teaser') return from.name
+  if (from && from.name !== 'teaser' && from.name !== 'apps') return from.name
   return 'archive'
 }
 
@@ -46,11 +47,6 @@ export function TabBar({ route }: { route: Route }) {
             <span>{label}</span>
           </a>
         ))}
-        {/* The LinkedIn games are a separate page (linkedin/app, built into ./games/); a plain link opens it. */}
-        <a href="./games/" className="tab tappable">
-          <Puzzle aria-hidden="true" />
-          <span>Games</span>
-        </a>
       </div>
     </nav>
   )

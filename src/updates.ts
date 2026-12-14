@@ -11,7 +11,7 @@ export function setupUpdates(): void {
   let controller = sw.controller
   let updated = false
   const applyIfHome = () => {
-    if (updated && currentRoute().name === 'home') window.location.reload()
+    if (updated && ['apps', 'home'].includes(currentRoute().name)) window.location.reload()
   }
 
   sw.addEventListener('controllerchange', () => {
