@@ -21,6 +21,7 @@ jobs:
       # The LinkedIn games (linkedin/app), built into dist/games.
       - run: npm ci
         working-directory: linkedin/app
+      - run: npm run build:games
+      # After the build: the tests read the puzzle data it generates.
       - run: npm test
         working-directory: linkedin/app
-      - run: npm run build:games

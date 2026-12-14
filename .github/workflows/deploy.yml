@@ -42,9 +42,10 @@ jobs:
       # The LinkedIn games (linkedin/app), built into dist/games.
       - run: npm ci
         working-directory: linkedin/app
+      - run: npm run build:games
+      # After the build: the tests read the puzzle data it generates.
       - run: npm test
         working-directory: linkedin/app
-      - run: npm run build:games
       - id: new
         run: node scripts/new-teasers.ts "$RUNNER_TEMP/previous-teasers.json" dist/teasers.json
       - uses: actions/upload-pages-artifact@v4
