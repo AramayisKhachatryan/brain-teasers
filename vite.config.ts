@@ -48,6 +48,8 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
+        // The LinkedIn games live at ./games/ with their own small service worker (linkedin/app/public/sw.js).
+        navigateFallbackDenylist: [/\/games\//],
         // Push notification handlers (public/push-sw.js).
         importScripts: ['push-sw.js'],
         // Precache everything the app needs offline. KaTeX also ships .woff/.ttf copies that iOS never uses,

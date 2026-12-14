@@ -11,6 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "npm run typecheck && vite build",
+    "build:games": "cd linkedin/app && npm run build && rm -rf ../../dist/games && cp -r dist ../../dist/games",
     "preview": "vite preview",
     "test:updates": "node scripts/update-flow.cjs",
     "test:push": "npx vite build --logLevel error --outDir .screens/push-build && python3 .claude/skills/webapp-testing/scripts/with_server.py --server 'exec python3 -m http.server 4178 --directory .screens/push-build >/dev/null 2>&1' --port 4178 -- node scripts/push-test.cjs",

@@ -18,3 +18,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The LinkedIn games (linkedin/app), built into dist/games.
+      - run: npm ci
+        working-directory: linkedin/app
+      - run: npm test
+        working-directory: linkedin/app
+      - run: npm run build:games
