@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..')
 const WORK = path.join(ROOT, '.screens/update-flow')
 const SITE = path.join(WORK, 'site')
 const PORT = 4174
-const URL = `http://localhost:${PORT}/`
+const URL = `http://localhost:${PORT}/#/today`
 
 function buildVersion(version) {
   const teasers = path.join(WORK, `teasers-${version}`)

@@ -113,13 +113,15 @@ What Aramayis says, and what to do:
 
 ## LinkedIn games (merged in on 14 Dec 2026)
 
-The app's fifth tab, **Games**, opens Aramayis's trainer for the daily LinkedIn puzzles (Queens, Tango, Zip,
+The app opens on a launcher, **Puzzles** (`#/`, `src/ui/LauncherScreen.tsx`, since 14 Dec 2026): one big card per app,
+**Brain Teasers** (the teasers, `#/today`) and **LinkedIn Games**, Aramayis's trainer for the daily LinkedIn puzzles (Queens, Tango, Zip,
 Patches), which used to be the separate repo `linkedin-puzzles` (kept as an archive; its old site redirects here).
-Everything for it lives in `linkedin/`; its own instructions are in [`linkedin/CLAUDE.md`](linkedin/CLAUDE.md).
+To add an app later, add a card in `LauncherScreen.tsx`. The teaser screens and the games home have
+a "‹ Apps" link back to the launcher; the teasers' tab bar is hidden there. Everything for the games lives in `linkedin/`; its own instructions are in [`linkedin/CLAUDE.md`](linkedin/CLAUDE.md).
 
 - `linkedin/app/`: the games (TypeScript + Vite, no framework), built by `npm run build:games` into `dist/games`, so
   they're served at `…/brain-teasers/games/`. The Deploy and Check workflows run its tests and build. Its home page
-  links back to the teasers ("‹ Teasers").
+  links back to the launcher ("‹ Apps").
 - It has its own small service worker (`linkedin/app/public/sw.js`, scope `games/`); the teasers' worker skips
   `/games/` navigations (`navigateFallbackDenylist`). The two share the origin's cache storage, so each may only
   delete its own caches (games: `games-…`; teasers: Workbox's). Game stats are per device (`localStorage`, `lp.*`).
@@ -133,7 +135,7 @@ Node **22.22.0** (`.nvmrc`; the workflows read it). Dependencies are pinned to e
 
 - `src/core/`: plain TypeScript, no React. `parse.ts` (parse + validate a teaser file, render markdown/math),
   `score.ts` (points by difficulty, and teasers solved: both on the Home scoreboard), `select.ts` (current teaser = newest open; archive = everything else), `router.ts` (hash router:
-  `#/`, `#/calendar`, `#/archive`, `#/stats`, `#/t/<file-name>`; each in-app navigation stores the screen it came from in
+  `#/` (launcher), `#/today` (teasers Home), `#/calendar`, `#/archive`, `#/stats`, `#/t/<file-name>`; each in-app navigation stores the screen it came from in
   `history.state`, which drives the teaser page's Back label and the active tab), `dates.ts`, `archive.ts`
   (Archive search by title or number ("11", "#11"), order newest/oldest (grouped by month) or hardest/easiest
   (grouped by difficulty) from a native picker, each row showing its difficulty, solver filter chips Aramayis/Armen/Both/Nobody where a

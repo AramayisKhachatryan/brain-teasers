@@ -1,3 +1,4 @@
+import { AppsLink } from './AppsLink'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { addMonths, monthRange, monthWeeks, teasersForDay, type CalendarDay } from '../core/calendar'
@@ -33,7 +34,8 @@ export function CalendarScreen(props: {
   }
 
   return (
-    <main className="screen screen--calendar">
+    <main className="screen screen--calendar screen--nav">
+      <AppsLink />
       <h1 className="screen__title">Calendar</h1>
 
       <div className="cal-nav">

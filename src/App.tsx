@@ -9,6 +9,7 @@ import { teasers } from './teasers'
 import { ArchiveScreen } from './ui/ArchiveScreen'
 import { CalendarScreen } from './ui/CalendarScreen'
 import { StatsScreen } from './ui/StatsScreen'
+import { LauncherScreen } from './ui/LauncherScreen'
 import { HomeScreen, TeaserScreen } from './ui/screens'
 import { TabBar } from './ui/TabBar'
 
@@ -37,6 +38,9 @@ export function App() {
 
   let screen
   switch (route.name) {
+    case 'apps':
+      screen = <LauncherScreen current={current} score={score} today={today} />
+      break
     case 'home':
       screen = <HomeScreen current={current} lastSolved={last} score={score} solved={solved} />
       break
@@ -57,7 +61,7 @@ export function App() {
   return (
     <>
       <div key={key}>{screen}</div>
-      <TabBar route={route} />
+      {route.name !== 'apps' && <TabBar route={route} />}
     </>
   )
 }

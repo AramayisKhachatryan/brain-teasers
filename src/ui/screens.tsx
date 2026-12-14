@@ -1,3 +1,4 @@
+import { AppsLink } from './AppsLink'
 import { ChevronLeft } from 'lucide-react'
 import { fullDate, longDate } from '../core/dates'
 import { cameFrom, goBack, type Route } from '../core/router'
@@ -11,7 +12,8 @@ import { ScoreBoard } from './ScoreBoard'
 export function HomeScreen(props: { current: Teaser | null; lastSolved: Teaser | null; score: Score; solved: Score }) {
   const { current, lastSolved } = props
   return (
-    <main className="screen screen--home">
+    <main className="screen screen--home screen--nav">
+      <AppsLink />
       <ScoreBoard score={props.score} solved={props.solved} />
       {current ? (
         <article className="teaser">
@@ -49,6 +51,7 @@ export function HomeScreen(props: { current: Teaser | null; lastSolved: Teaser |
 }
 
 const BACK_LABEL: Record<Exclude<Route['name'], 'teaser'>, string> = {
+  apps: 'Apps',
   home: 'Current',
   calendar: 'Calendar',
   archive: 'Archive',

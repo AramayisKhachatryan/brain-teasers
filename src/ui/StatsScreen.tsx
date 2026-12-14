@@ -1,3 +1,4 @@
+import { AppsLink } from './AppsLink'
 import type { ReactNode } from 'react'
 import { daysBetween, shortDate } from '../core/dates'
 import type { Band } from '../core/daily'
@@ -48,7 +49,8 @@ export function StatsScreen({ stats }: { stats: Stats }) {
   const last = stats.timeline.at(-1)?.date
 
   return (
-    <main className="screen screen--stats">
+    <main className="screen screen--stats screen--nav">
+      <AppsLink />
       <h1 className="screen__title">Stats</h1>
       <p className="stats-intro">
         {stats.finished === 0
