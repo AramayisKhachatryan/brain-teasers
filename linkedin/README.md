@@ -14,10 +14,10 @@ How difficulty is measured: [docs/TANGO_DIFFICULTY.md](docs/TANGO_DIFFICULTY.md)
 <!-- archive-table:start -->
 | Game | PDF | Puzzles | From | Latest |
 |---|---|---|---|---|
-| **👑 Queens** | [**📄 queens_puzzles.pdf**](pdf/queens_puzzles.pdf) | 959 | May 1, 2024 | December 15, 2026 (#959) |
-| **☀️🌙 Tango** | [**📄 tango_puzzles.pdf**](pdf/tango_puzzles.pdf) | 799 | October 8, 2024 | December 15, 2026 (#799) |
-| **🔢 Zip** | [**📄 zip_puzzles.pdf**](pdf/zip_puzzles.pdf) | 638 | March 18, 2025 | December 15, 2026 (#638) |
-| **🧩 Patches** | [**📄 patches_puzzles.pdf**](pdf/patches_puzzles.pdf) | 273 | March 18, 2026 | December 15, 2026 (#273) |
+| **👑 Queens** | [**📄 queens_puzzles.pdf**](pdf/queens_puzzles.pdf) | 960 | May 1, 2024 | December 16, 2026 (#960) |
+| **☀️🌙 Tango** | [**📄 tango_puzzles.pdf**](pdf/tango_puzzles.pdf) | 800 | October 8, 2024 | December 16, 2026 (#800) |
+| **🔢 Zip** | [**📄 zip_puzzles.pdf**](pdf/zip_puzzles.pdf) | 639 | March 18, 2025 | December 16, 2026 (#639) |
+| **🧩 Patches** | [**📄 patches_puzzles.pdf**](pdf/patches_puzzles.pdf) | 274 | March 18, 2026 | December 16, 2026 (#274) |
 <!-- archive-table:end -->
 
 New puzzles are added every day by a scheduled task (see [Daily updates](#daily-updates)).
