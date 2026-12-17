@@ -61,6 +61,12 @@ few weeks before, and refill it with more questions. Scheduled workflows stop af
 14 Dec 2026:** Aramayis wants teasers that help with quant interviews (Teza Technologies), so `puzzles/focus.json`
 limits random picks to BrainStellar plus a list of Winkler probability/expected-value/game puzzles, and the monthly
 Jane Street puzzle is left out while it exists (delete the file to go back to every source).
+**Zhou's book (added 17 Dec 2026, on hold):** 100 questions from Xinfeng Zhou's *A Practical Guide to Quantitative
+Finance Interviews* are in the private bank as `zhou.json` (ids `zhou-N`, same format as `winkler.json`; never
+commit its texts here). Aramayis will say when to start posting from it; until then the morning job doesn't read
+it. When that happens, wire it in like the Winkler file (a `zhou-used.json` here) and end a solved one's Notes with
+`Source: Zhou, *A Practical Guide to Quantitative Finance Interviews*, p. N`. Many are classics: check the archive
+and the BrainStellar bank for repeats before posting one.
 **GitHub starts these scheduled runs late** (about 7.5 hours on 3–4 Nov 2026, so mid-afternoon in Yerevan). Until
 Aramayis picks a fix (earlier tries from midnight, or a Claude scheduled task at 07:00 that starts the workflow by
 hand), Claude checks at 07:50 Yerevan time and starts it by hand if needed, or adds the teaser just after midnight.
