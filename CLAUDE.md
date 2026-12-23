@@ -57,7 +57,7 @@ then adds nothing that day. It can be run by hand from the Actions tab
 ("Daily teaser" → Run workflow). The bank (see `puzzles/README.md`) holds questions only, never hints or
 solutions; it had 64 available puzzles on 2 Nov 2026, so it runs out around early January 2027: tell Aramayis a
 few weeks before, and refill it with more questions. Scheduled workflows stop after 60 days without commits.
-(A break from 2 to 13 Dec 2026 disabled the workflow; it was enabled again on 14 Dec.) **Quant-interview focus since
+(A break from 2 to 13 Dec 2026 disabled the workflow; it was enabled again on 14 Dec.) **Paused again since 23 Dec 2026** ("don't post new teasers until I tell you"): the Daily teaser workflow is disabled and the 07:50 safety check is cancelled; #29–#32 are still open and unrecorded. When Aramayis says to resume, enable it (`gh api -X PUT repos/AramayisKhachatryan/brain-teasers/actions/workflows/daily-teaser.yml/enable`) and drop this note. The evening LinkedIn update keeps running. **Quant-interview focus since
 14 Dec 2026:** Aramayis wants teasers that help with quant interviews (Teza Technologies), so `puzzles/focus.json`
 limits random picks to BrainStellar plus a list of Winkler probability/expected-value/game puzzles, and the monthly
 Jane Street puzzle is left out while it exists (delete the file to go back to every source).
