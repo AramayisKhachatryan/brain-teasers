@@ -1,8 +1,8 @@
-// The frame every game is played in: header, timer, Start/Pause cover, Undo/Hint/Clear,
+// The frame every game is played in: header, timer bar (level, Reset), Start/Pause cover, Undo/Hint,
 // the message line under the board, the win card, and saving the solve.
 // Each game supplies only its board (see Board below).
 import { addSolve, bestTimes, fmtTime, GameId, solves, WEEKDAYS } from "./store";
-import { el, icon } from "./ui";
+import { el, icon, svg } from "./ui";
 
 export interface BoardCtx {
   /** The player may act: started, not paused, not solved. */
@@ -45,12 +45,13 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
   let elapsedBefore = 0, startedAt = 0, tick = 0;
   const elapsed = () => elapsedBefore + (started && !paused && !done ? performance.now() - startedAt : 0);
 
-  const timer = el("div", { class: "timer", "aria-label": "Time" }, "0:00");
+  const timerText = el("span", {}, "0:00");
+  const timer = el("div", { class: "timer", "aria-label": "Time" }, clockIcon(), timerText);
   const cover = el("div", { class: "cover" });
   const msg = el("div", { class: "msg", "aria-live": "polite" });
   const btnUndo = el("button", { class: "ctl" }, "Undo");
   const btnHint = el("button", { class: "ctl" }, "Hint");
-  const btnClear = el("button", { class: "ctl" }, "Clear");
+  const btnClear = el("button", { class: "ctl reset" }, "Reset");
 
   const ctx: BoardCtx = {
     active: () => started && !done && !paused,
@@ -72,10 +73,12 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
 
   const boardWrap = el("div", { class: "board-wrap" }, board.el, cover);
   const top = el("header", { class: "game-top" },
-    el("a", { class: "back", href: opt.backHref, "aria-label": "Back" }, "‹"),
-    el("div", { class: "game-title" }, el("strong", {}, opt.title), el("span", {}, opt.subtitle)),
-    timer);
-  const page = el("div", { class: `game game-${opt.game}` }, top, boardWrap, msg, el("div", { class: "controls" }, btnUndo, btnHint, btnClear), opt.footer ?? null);
+    el("a", { class: "back", href: opt.backHref, "aria-label": "Back" }, "←"),
+    el("h1", { class: "game-title" }, opt.title),
+    el("span", { class: "back-space" }));
+  const bar = el("div", { class: "game-bar" }, timer, el("div", { class: "pill" }, opt.subtitle), btnClear);
+  const page = el("div", { class: `game game-${opt.game}` }, top, bar, boardWrap,
+    el("div", { class: "controls" }, btnUndo, btnHint), msg, opt.footer ?? null);
   root.replaceChildren(page);
 
   btnUndo.addEventListener("click", () => { if (ctx.active() && board.undo()) undos++; });
@@ -87,7 +90,7 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
     startedAt = performance.now();
     cover.replaceChildren();
     cover.classList.add("hidden");
-    tick = window.setInterval(() => (timer.textContent = fmtTime(elapsed())), 250);
+    tick = window.setInterval(() => (timerText.textContent = fmtTime(elapsed())), 250);
   }
 
   function pause() {
@@ -113,7 +116,7 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
     const ms = Math.round(elapsed());
     done = true;
     clearInterval(tick);
-    timer.textContent = fmtTime(ms);
+    timerText.textContent = fmtTime(ms);
     const before = bestTimes(opt.game).get(opt.key);
     addSolve({ game: opt.game, puzzle: opt.key, weekday: opt.weekday, mode: opt.mode, at: new Date().toISOString(),
       ms, hints, undos, clears, errors, moves });
@@ -148,6 +151,11 @@ export function mountPlay(root: HTMLElement, opt: PlayOptions, makeBoard: (ctx: 
     board.destroy?.();
     document.removeEventListener("visibilitychange", onVisibility);
   };
+}
+
+function clockIcon(): SVGElement {
+  return svg("svg", { viewBox: "0 0 24 24", class: "clock", "aria-hidden": "true" },
+    svg("circle", { cx: 12, cy: 12, r: 9 }), svg("path", { d: "M12 7v5l3 2" }));
 }
 
 /** Cell index under a pointer, for boards laid out as an n×n grid filling `boardEl`. */
