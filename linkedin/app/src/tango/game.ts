@@ -115,3 +115,23 @@ export function tangoBoard(p: TangoPuzzle, ctx: BoardCtx): Board {
     destroy() { clearTimeout(errTimer); },
   };
 }
+
+/** "How to play" card under the Tango board, open until the player folds it (remembered per device). */
+export function tangoRules(): HTMLElement {
+  const sun = () => icon("sun", "inline"), moon = () => icon("moon", "inline");
+  const ok = el("span", { class: "rule-ok", "aria-label": "allowed" }, "✓");
+  const no = el("span", { class: "rule-no", "aria-label": "not allowed" }, "✗");
+  const box = el("details", { class: "card rules" },
+    el("summary", {}, "How to play"),
+    el("ul", {},
+      el("li", {}, "Fill every cell with a ", sun(), " or a ", moon(), "."),
+      el("li", {}, "No more than 2 ", sun(), " or 2 ", moon(), " may be next to each other, across or down.",
+        el("div", { class: "rule-eg" }, sun(), sun(), ok), el("div", { class: "rule-eg" }, sun(), sun(), sun(), no)),
+      el("li", {}, "Each row and each column has as many ", sun(), " as ", moon(), "."),
+      el("li", {}, "Cells joined by = are the same."),
+      el("li", {}, "Cells joined by × are opposite."),
+      el("li", {}, "Each puzzle has exactly one answer, found by logic alone.")));
+  if (localStorage.getItem("lp.tangoRules") !== "closed") box.open = true;
+  box.addEventListener("toggle", () => localStorage.setItem("lp.tangoRules", box.open ? "open" : "closed"));
+  return box;
+}

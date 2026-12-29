@@ -1,7 +1,7 @@
 // The games the app knows, and how to load and play each.
 import type { GameId } from "./store";
 import type { Board, BoardCtx } from "./shell";
-import { tangoBoard } from "./tango/game";
+import { tangoBoard, tangoRules } from "./tango/game";
 import { queensBoard } from "./queens/game";
 import { zipBoard } from "./zip/game";
 import { patchesBoard, patchesLegend } from "./patches/game";
@@ -18,7 +18,7 @@ export interface GameDef {
 }
 
 export const GAMES: GameDef[] = [
-  { id: "tango", name: "Tango", tagline: "Suns and moons", board: tangoBoard, generated: true },
+  { id: "tango", name: "Tango", tagline: "Suns and moons", board: tangoBoard, generated: true, footer: tangoRules },
   { id: "queens", name: "Queens", tagline: "One crown per row, column and color", board: queensBoard, generated: false },
   { id: "zip", name: "Zip", tagline: "One path through every cell", board: zipBoard, generated: false },
   { id: "patches", name: "Patches", tagline: "Split the grid into patches", board: patchesBoard, generated: false, footer: patchesLegend },
